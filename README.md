@@ -213,7 +213,7 @@ How about some background ambience while working through this automation project
 <br>
 
 > [!Note]
-> **Environment & Testing:** This automation pipeline was developed and verified in my personal Hyper-V lab environment. While it works reliably in this specific configuration, results may vary depending on local host hardware and virtualization setups.
+> **Environment & Testing:** This automation pipeline was developed and verified in my personal Hyper-V lab environment. While it works reliably in this specific configuration, results may vary depending on local host hardware and virtualization setups.  The full execution of this automation project takes 20 minutes on my system.
 
 If you do clone and run this project, please do send me some feedback on what worked, or what you think could be implemented better at [spencer@sk-it.co.uk](mailto:spencer@sk-it.co.uk).
 

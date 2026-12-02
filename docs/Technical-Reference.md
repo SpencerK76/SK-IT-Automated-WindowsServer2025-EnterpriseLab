@@ -6,10 +6,10 @@ Quick Links: | [Read Me](../README.md) | [Project Customisation](Customise-your-
 ---
 
 # Technical Reference Guide
-Welcome to the Technical Reference Guide for the SK-IT Windows Server 2025 Automation Project. This document details the configurable parameters, underlying architecture, and core technologies that drive the deployment pipeline and orchestrate workflows across the entire lab environment.
+Welcome to the Technical Reference Guide for the SK-IT Windows Server 2025 Automation Project. This document details the configurable parameters, underlying architecture, and core technologies that drive the deployment pipeline and orchestrated workflows across the entire deployment.
 
 >[!NOTE] 
-> If you want to get your lab operational as quickly as possible, head over to the quick-start or beginner walkthrough in the **[Project Prerequisites & Deployment Guide](Project-prerequisites-deployment.md)**. However, if you want a complete, under-the-hood understanding of how the pipeline builds, joins, and provisions these VMs, taking the time to read through this technical reference is strongly recommended.
+> If you want to get your Windows Server 2025 lab operational as quickly as possible, head over to the quick-start or beginner walkthrough in the **[Project Prerequisites & Deployment Guide](Project-prerequisites-deployment.md)**. However, if you want a complete understanding of how the pipeline builds, joins, and provisions the VMs, please read through this technical reference.
 
 
 **Personal Note:** I hope you find this automated lab useful! Please feel free to open a support ticket at the [SK-IT Support Portal](https://sk-it-helpdesk.atlassian.net/servicedesk/customer/portals) to help with any issues you have or if you want to leave feedback. You could leave feedback on Linkedin as well, which would be much appreciated. You can email me directly with any questions or queries at [spencer@sk-it.co.uk](mailto:spencer@sk-it.co.uk).
@@ -31,10 +31,10 @@ Welcome to the Technical Reference Guide for the SK-IT Windows Server 2025 Autom
 This section provides a brief technical snapshot of the core technologies, design choices, and architectural considerations implemented across this automation project. More information details information is covered in the sections below.
 
 ### 📁 Repository Structure & Storage Planning
-The [📁 Repository Structure](#repository-structure) section outlines the complete directory layout for this repository. Review it to gain familiarity with all folders, files and scripts E.g. to check that the media (ISOs) are placed correctly prior to triggering execution.
+The [📁 Repository Structure](#repository-structure) section outlines the complete directory layout for this repository, after you have Git-Cloned it. Please review it to gain familiarity with all folders, files and scripts. It should be used, for example, to check that the trial media (ISOs) are placed correctly prior to triggering execution.
 
 ### 🛡️ Network Isolation Using pfSense
-pfSense handles all routing and perimeter isolation for the Hyper-V VMs, ensuring zero traffic, DHCP conflicts, or DNS leakage reach the physical host network. It also provides the capability to configure site-to-site IPsec VPN tunnels, VLAN segmentation, and hybrid cloud connectivity to Microsoft Azure should you need it in the future.
+pfSense handles all routing and perimeter isolation for the Hyper-V VMs, ensuring zero traffic, DHCP conflicts, or DNS leakage into the physical host network. It also provides the capability to configure site-to-site IPsec VPN tunnels, VLAN segmentation, reverse proxy's and hybrid cloud connectivity to Microsoft Azure - should you need it in the future.
 
 ### 💾 Project Storage Requirements & Host Environment
 A dedicated 400 GB SSD partition was provisioned specifically for the lab environment to host base VHDXs, raw installation ISOs, and active virtual machines. This allocation provides plenty of headroom for dynamic disk growth, additional node expansion, and multi-forest or multi-domain deployments. 
@@ -43,22 +43,20 @@ For detailed storage calculations and hardware breakdowns, see **[💾 Storage P
 
 ### ⚙️ Infrastructure Customization
 You can tailor the virtual machine infrastructure to match your host hardware capacity:
-* **Default 5-Node Topology:** Deploys **2× Domain Controllers** (to test Active Directory replication and high availability), **2× Member Servers** (allocated for Microsoft Exchange, Azure hybrid management, and Microsoft Entra Connect workloads), and **1× Windows 11 Enterprise Client** (for Windows Admin Center, FSLogix user profiles, and Group Policy validation).
+* **Default 5-Node Topology:** By default, this script deploys **2× Domain Controllers** (to test Active Directory replication and high availability), **2× Member Servers** (allocated for Microsoft Exchange, Azure hybrid management, and Microsoft Entra Connect workloads), and **1× Windows 11 Enterprise Client** (for Windows Admin Center, FSLogix user profiles, and Group Policy validation).
 
-* **Minimal Footprint Topology:** If host resources are constrained, you can easily scale down to a lightweight 2-node footprint consisting of a single Domain Controller and one Windows 11 workstation.
-
-Forest and domain namespaces, isolated IP subnets, and Dynamic Memory thresholds are fully configurable to suit your specific testing requirements.
+* **Minimal Footprint Topology:** If host resources are constrained, you can easily scale down to a lightweight 2-node footprint consisting of a single Domain Controller and one Windows 11 workstation. Forest and domain namespaces, isolated IP subnets, and Dynamic Memory thresholds are fully configurable to suit your specific testing/host requirements.
 
 ### 🧑‍💻 Visual Studio Code Integration
-Visual Studio Code serves as the unified administrative operations console, providing a single code execution point across multiple environments (Windows, Linux, Azure, etc.). For recommended workspace configurations and required extensions, see [🧑‍💻 Visual Studio Code & Development Tools](#visual-studio-code) below.
+Visual Studio Code serves as the administrative operations console in this project, providing a single code execution point across multiple environments (Host, Guest, Windows, Linux, Azure, etc.). For recommended workspace configurations and required extensions, see [🧑‍💻 Visual Studio Code & Development Tools](#visual-studio-code) below.
 
 ### 🔑 Administrator Credentials & Windows ISOs
-This pipeline has been engineered around a single credential injection point: you declare your administrative password once, and the orchestrator propagates it securely through each stage of the build. 
+This pipeline has been engineered around a single credential injection point: you declare your administrative password once, and the orchestrator script propagates it securely through each stage of the pipeline and workflow. 
 
 The evaluation ISOs (Windows Server 2025 and Windows 11) must be downloaded, renamed, and placed into the designated project directory. See [🔑 Administrator Credentials & Single-Injection](#administrator-credentials) and [🪟 Windows ISOs & Checksums](#windows-isos) for detailed setup instructions.
 
 ### 🤖 The Automation Pipeline & Sysprep Unattended Considerations
-The **[Sysprep and Unattended Configuration Guide](#automation-pipeline)** details the unattended answer files driving automated OS installation and generalization across this project. This section explores how `Autounattend.pkrtpl.hcl` and `unattend.pkrtpl.hcl` orchestrate the initial Windows Setup pass, bypass interactive OOBE prompts, and inject the automation bootstrap scripts prior to VM specialization.
+The **[Sysprep and Unattended Configuration Guide](#automation-pipeline)** details the unattended answer files used, which drive the automated OS installation and generalization across this project. This section explores how `Autounattend.pkrtpl.hcl` and `unattend.pkrtpl.hcl` orchestrate the initial Windows Setup pass, bypass interactive OOBE prompts, and inject the automation bootstrap scripts prior to VM specialization.
 
 ---
 <br>
@@ -66,7 +64,7 @@ The **[Sysprep and Unattended Configuration Guide](#automation-pipeline)** detai
 # 1. 📁 Repository Structure <a id="repository-structure"></a>
 
 <details>
-<summary><strong>📁 (Click to expand) Once you have Git-Cloned the Repository (see the deployment guide) please verify all files are placed into the correct directories. While folder paths can be customized, this framework operates as a self-contained project; keeping the existing layout is recommended.</strong></summary
+<summary><strong>📁 (Click to expand) Once you have Git-Cloned the Repository (see the deployment guide) please verify all files are placed into the correct directories. While folder paths can be customized, this framework operates as a self-contained project; keeping the existing directory paths/layout is recommended.</strong></summary
 <br>
 <pre>
 Automated-WindowsServer2025-EnterpriseLab/
@@ -134,13 +132,13 @@ Automated-WindowsServer2025-EnterpriseLab/
 <br>
 
 # 2. 🖥️ Host Environment & Hardware Sizing <a id="host-environment"></a>
-This section outlines the physical host hardware, storage configuration, and core software tooling used to develop and execute this automation project.
+This section outlines the physical host hardware, storage configuration, and core software tools used to develop and execute this automation project.
 
 ### Host Hardware & Storage Baseline
 * **Operating System:** Windows 11 Pro (with the Hyper-V role and PowerShell Direct dependencies enabled).
 * **Primary Storage:** High-speed NVMe solid-state storage with a dedicated **500 GB partition** allocated exclusively to the project repository, base Packer ISOs, and active virtual hard disks. This provides ample headroom for multi-forest expansion and snapshot testing.
 
-* **Orchestration Environment:** Visual Studio Code (utilising PowerShell 7) serves as the primary console for script execution, parameter adjustments, and pipeline monitoring.
+* **Orchestration Environment:** Visual Studio Code (utilising PowerShell 7) serves as the primary console/terminal for script execution, parameter adjustments, and pipeline monitoring.
 
 The physical hardware baseline specifications are captured below (my workstation runs an RTX 5090—totally, unnecessary for this automation project, but a flex nonetheless!). 
 ![Host Environment Hardware Specs](../images/Win11_Client_Specs.png)
@@ -175,7 +173,7 @@ I designed this specific five-node layout (the default layout) to mirror a small
 
 This setup provides a realistic corporate simulation for day-to-day administration, hands-on lab experiments, certification prep, and hybrid cloud connectivity. It should give you a clear baseline of what this environment achieves and what host resources you need to allocate.
 
-**Sizing Flexibility:** Your physical host does not need to match these exact resource allocations. The lab topology scales dynamically based on your available host RAM, vCPU cores, and disk capacity. If your host has at least **32 GB of RAM** and **350 GB of free NVMe/SSD storage** dedicated to the repository and virtual disks, you can retain all default sizing parameters and simply customize the hostnames, forest namespaces, and domain names to suit your needs.
+**Sizing Flexibility:** Your physical host does not need to match these exact resource allocations. The lab topology scales dynamically based on your available host RAM, vCPU cores, and disk capacity. If your host has at least **32 GB of RAM** and **370+ GB of free NVMe/SSD storage** dedicated to the repository and virtual disks, you can retain all default sizing parameters and simply customize the hostnames, forest namespaces and domain names to suit your needs.
 
 ---
 <br>
@@ -193,7 +191,7 @@ The default baseline storage footprint breaks down as follows:
 * **Windows 11 Enterprise Golden VHDX:** ~18 GB base template. Packer builds and stores the golden VHDX inside `output-win11-master-vhd/`.
 * **ISO Staging Folder (`ISOs/`):** ~12 GB (holding the official Windows Server 2025 and Windows 11 Enterprise evaluation media downloaded from Microsoft).
 * **Provisioned Cloned VMs (`Hyper-V_VMs/`):** Each cloned VM starts around 16–18 GB on physical disk immediately after deployment. You can customize the base disk geometry in Packer as detailed in the **[Infrastructure Customization Guide](Customise-your-Infrastructure.md)**.
-* **Default Dynamic Limit (60 GB Max):** Configured in Packer (`disk_size = 61440`, `disk_block_size = 1`), each node uses dynamically expanding VHDXs. While each virtual disk can expand up to a 60 GB ceiling as OS roles, logs, and applications are installed, it only consumes the physical disk space actively written to it.
+* **Default Dynamic Limit (60 GB Max):** Configured in Packer.pkr.hcl (`disk_size = 61440`, `disk_block_size = 1`), each node uses dynamically expanding VHDXs. While each virtual disk can expand up to a 60 GB ceiling as OS roles, logs, and applications are installed, it only consumes the physical disk space actively written to it.
 
  **Customization & Overhead:** While each cloned guest disk has a maximum expansion ceiling of 60 GB (350+ GB required by default), actual consumption begins at roughly 15–20 GB per VM upon initial boot. You can adjust this ceiling in the Packer configuration templates (e.g., down to 35–40 GB per node) if host drive capacity is tight. 
   
@@ -201,13 +199,13 @@ The default baseline storage footprint breaks down as follows:
 >[!NOTE] 
 >**Total Storage Baseline:** This solely depends on what you want to provision for your environment.
 
-**Storage Optimization Tip:** If your physical drive space is limited, you can comment out (`#`) the unneeded hashtables in the `$VMList` array to clone only a single Root DC (`SRV-DC1`) and one Windows 11 workstation (`CLI-WIN11-01`). This minimal setup requires roughly 70–90 GB of total storage (including base ISOs and master templates) while maintaining a fully functional Active Directory test lab.
+**Storage Optimization Tip:** If your physical drive space is limited, you can comment out (`#`) the unneeded hashtable entries in the `$VMList` array to clone only a single Root DC (`SRV-DC1`) and one Windows 11 workstation (`CLI-WIN11-01`). This minimal setup requires roughly 70–90 GB of total storage (including base ISOs and master templates) while maintaining a fully functional Active Directory test lab.  You can implement your own naming convention by adjusting the Hash table / .Json entries. 
 
 ---
 <br>
 
 # 4. 🛡️ pfSense Network Isolation Architecture <a id="pfsense-network-isolation-guide"></a>
-Hyper-V virtual switches provide Layer 2 Ethernet frame delivery, while the pfSense appliance, in this automation project, acts as the authoritative Layer 3 perimeter gateway. PfSense runs on FreeBSD, which provisions Hyper-V synthetic network adapters sequentially as `hn0`, `hn1`, and `hn2`.
+Hyper-V virtual switches provide Layer 2 Ethernet frame delivery, while the pfSense appliance, in this automation project, acts as the authoritative Layer 3 perimeter gateway. PfSense runs on FreeBSD, which provisions (when you add them via the VM settings) Hyper-V synthetic network adapters sequentially as `hn0`, `hn1`, and `hn2`.  
 
 This framework establishes a strict 1:1 mapping between our Hyper-V virtual switches and pfSense logical interfaces:
 
@@ -225,7 +223,7 @@ This framework establishes a strict 1:1 mapping between our Hyper-V virtual swit
 
 * **DHCP Collision Prevention:** Placing `lab-switch-lan` on a **Private** Hyper-V virtual switch physically prevents Active Directory Domain Controllers (`SRV-DC1` and `SRV-DC2`) from broadcasting DHCP offers into my home local network.
 * **Stateful Outbound Routing:** pfSense provides stateful firewall filtering and Network Address Translation (NAT), allowing lab virtual machines to pull updates and packages from the internet while remaining completely unreachable from your local physical LAN.
-* **Script Dependency:** The switch names `lab-switch-wan` and `lab-switch-lan` are hard-coded into the pre-flight checks of `01_SK_Automation-Host_CreateVM.ps1`. While configurable, keeping these exact names avoids having to refactor the orchestration scripts.
+* **Script Dependency:** The switch names `lab-switch-wan` and `lab-switch-lan` are hard-coded into the pre-flight checks of `01_SK_Automation-Host_CreateVM.ps1`. While configurable, keeping these exact names avoids having to refactor the orchestration scripts.  You could implement standard non-pfSesne Hyper-V isolation, but this removes the ability to implement Reverse Proxy, Hybrid Connectivity, NAT rules etc. 
 
 *(A detailed, step-by-step setup of the pfSense ISO, FreeBSD interface bindings, and firewall rule configurations is covered in the dedicated pfSense Configuration Guide you will view later.
 
@@ -239,20 +237,20 @@ In this automation framework, Visual Studio Code functions as the central operat
 
 * **Executing the Deployment Scripts:** The integrated terminal is where the host-level automation scripts (`01_SK_Automation-Host_CreateVM.ps1`, post-deployment tasks, and VM health checks) run. Because these scripts configure Hyper-V vSwitches, mount VHDXs, and push commands into guest VMs via PowerShell Direct, the VS Code process must run with elevated administrator privileges.
 
-* **Real-Time Packer Build Monitoring & Orchestration:** When `Deploy_Automation_Project.ps1` executes, it performs pre-flight validation to verify that the orchestrator engine is active, sets `$env:PACKER_LOG=1`, and initiates the Packer build pipeline. Exposing the full trace log inside the console is critical during image baking to monitor:
-  * **Ephemeral HTTP Server Binding:** Tracks the local HTTP listener as it serves the project's four tailored `Autounattend.xml` answer files directly to the initializing virtual machines.
+* **Real-Time Packer Build Monitoring & Orchestration:** When `Deploy_Automation_Project.ps1` executes, it performs pre-flight validation to verify that the orchestrator engine is active, sets `$env:PACKER_LOG=1`, and initiates the Packer build pipeline. Exposing the full trace log inside the console is critical during image creation, for monitoring and debugging. It displays:
+  * **Ephemeral HTTP Server Binding:** Tracks the local HTTP listener as it serves the project's four tailored `Autounattend.xml` answer files directly to the initializing of the virtual machines.
   * **WinRM Handshake Polling:** Displays live connection retries over WinRM while the specialized guest operating system completes OOBE and initializes WinRM listeners for post-installation scripts.
 
  Please view the **Pipeline Architecture, Script Manifest & Outputs** section in the README page for images pertaining to the VS Code outputs during the Packer build stage 1. 
 
-* **Workspace File & Variable Management:** The single VS Code workspace keeps the entire automation stack aligned in one tree. It allows instant cross-editing between the Packer templates (`build.pkr.hcl`), the unattended XML templates (`.pkrtpl.hcl`), the VM list array hashtables (`$VMList`), and the Active Directory bootstrap scripts without navigating detached file explorer paths.
+* **Workspace File & Variable Management:** The single VS Code workspace keeps the entire automation stack aligned in one tree. It allows instant cross-editing between the Packer templates (`build.pkr.hcl`), the unattended XML templates (`.pkrtpl.hcl`), the VM list array hashtables (`$VMList`), and the Active Directory bootstrap scripts.
 
 #### (Step-by-step setup—including repository cloning, setting your PowerShell execution policy, downloading the Packer binary, and staging ISO files—is detailed in the **[Project Prerequisites & Deployment Guide](Project-prerequisites-deployment.md)**).
 ---
 <br>
 
 # 6. 🔑 Administrator Credentials <a id="administrator-credentials"></a>
-To make this automation project seamless, I wanted to eliminate the frustration of re-typing passwords across multiple scripts. In a lab environment, repeatedly typing credentials invites typos, breaks unattended runs, and normally means hardcoding plain-text passwords.
+To make this automation project seamless, I wanted to eliminate the frustration of re-typing passwords across multiple inputs. In a lab environment, repeatedly typing credentials invites typos, breaks unattended runs, and normally means hardcoding plain-text passwords.
 
 Instead, this automation pipeline uses an single injection point: you declare your administrator password once, and the master orchestrator `(SK_Automation-host_The-One-Ring.ps1)` carries it securely through every stage of the build:
 
@@ -265,8 +263,8 @@ Instead, this automation pipeline uses an single injection point: you declare yo
 * **Stage 3.3:** Enterprise service configuration, user account seeding & credential sanitization
 
 >[!NOTE]
->Please make sure your password meets the complexity requirements of the AD DS password policy. Strong passwords require a combination of uppercase and lowercase letters, numbers, and symbols.
-If you do not, the automation process will halt during the configuration of the Directory Services Restore Mode, which requires a password meet standard complexity requirements.
+>Please make sure your password meets the complexity requirements of the default AD DS password policy. Strong passwords require a combination of uppercase and lowercase letters, numbers, and symbols.
+If you do not, the automation process will halt during the configuration of the Directory Services Restore Mode, which requires that the password meets the standard complexity requirements. If the password entered in the `(packer.auto.pkrvars.hcl)` does not, this section cannot continue.
 
 ---
 <br>
@@ -280,13 +278,13 @@ The deployment pipeline is built and validated against the following specific ed
 - **Windows 11 Enterprise (English - UK):** Base operating system for administrative workstations and client nodes.
 
 ### Standardized Naming Convention
-Downloaded ISO files must be placed directly inside the `ISOs/` root directory using the exact filenames declared in `variables.pkr.hcl`:
+Downloaded ISO files must be placed directly inside the `ISOs/` root directory using the exact filenames declared in `(variables.pkr.hcl)`:
 
 - `ISOs/WinServer2025Eval.iso`
 - `ISOs/Win11ClientEntEval.iso`
 
 ### Checksum Verification
-Packer validates the integrity of each image against a known SHA-256 hash before provisioning the temporary Hyper-V virtual machine. You can verify your local file hashes prior to running the build using PowerShell:
+Packer validates the integrity of each image against a known SHA-256 hash before provisioning the temporary Hyper-V virtual machines. You can verify your local file hashes prior to running the build using PowerShell:
 
 ```powershell
 Get-FileHash -Path ".\ISOs\WinServer2025Eval.iso" -Algorithm SHA256
@@ -295,14 +293,14 @@ Get-FileHash -Path ".\ISOs\Win11ClientEntEval.iso" -Algorithm SHA256
 
 > [!TIP]
 > **Need to alter the default file names or storage targets?**
-> If your environment requires non-standard ISO file names, external network shares, or alternative destination folders for the generated templates, see the **[Customizing ISO Names, Golden VHDX Paths & Output Folders](Customise-your-Infrastructure.md)** section in the Customisation Guide.
+> If your environment requires non-standard ISO file names, external network shares, or alternative destination folders for the generated Packer VHDXs, see the **[Customizing ISO Names, Golden VHDX Paths & Output Folders](Customise-your-Infrastructure.md)** section in the Customisation Guide.
 
 ---
 
 <br>
 
 # 8. ⚙️ Packer Configuration <a id="packer-configuration"></a>
-HashiCorp Packer automates the base operating system build pipeline, producing fully Sysprepped, generalized VHDX master images. Once a build completes, Packer exports the finalized virtual disks into their respective staging directories. From there, the host provisioning scripts clone these images to spawn the VM lab nodes, handing execution over to PowerShell Direct - via the Hyper-V VMBus, not the network - to orchestrate guest configuration completely hands-free.
+HashiCorp Packer automates the base operating system build pipeline, producing fully Sysprepped, generalized VHDX master images. Once a build completes, Packer exports the finalized virtual disks into their respective staging directories. From there, the host provisioning scripts clone these images to spawn the VM lab nodes, handing execution over to PowerShell Direct - via the Hyper-V VMBus, not the via WinRM over the network - to orchestrate the guest configurations completely hands-free.
 
 To inspect or review the hardware sizing, boot command sequences, answer file injection, or Sysprep parameters, refer to **[`build.pkr.hcl`](../build.pkr.hcl)**. Like every script in this repository, it contains extensive inline documentation for each block. 
 
@@ -344,7 +342,7 @@ Unattended answer files handle OS setup and guest preparation across two key pha
 
 1. **Initial OS Installation ([`Autounattend.pkrtpl.hcl`](../templates/Autounattend.pkrtpl.hcl) and [`Autounattend-Win11.pkrtpl.hcl`](../templates/Autounattend-Win11.pkrtpl.hcl) via Packer):** Automates the setup directly from the downloaded evaluation ISOs. This stage formats the virtual disk, selects the target OS index, applies UK regional settings, and enables temporary WinRM access for Packer.
 
-2. **First-Boot Customisation ([`unattend.pkrtpl.hcl`](../hyper-VM_source/unattend.pkrtpl.hcl) and [`unattend-win11.pkrtpl.hcl`](../hyper-VM_source/unattend-win11.pkrtpl.hcl) via Sysprep):** Runs during the Out-of-Box Experience (OOBE) when a cloned VM first boots in Hyper-V. It generates unique machine SIDs, configures the local administrator credentials, and readies the system for PowerShell Direct management.
+2. **First-Boot Customisation ([`unattend.pkrtpl.hcl`](../hyper-VM_source/unattend.pkrtpl.hcl) and [`unattend-win11.pkrtpl.hcl`](../hyper-VM_source/unattend-win11.pkrtpl.hcl) via Sysprep):** Runs during the Out-of-Box Experience (OOBE) when a cloned VM first boots in Hyper-V it generates unique machine SIDs, configures the local administrator credentials, and readies the system for PowerShell Direct management.
 
 ### Project Template Files
 - **[`Autounattend.pkrtpl.hcl`](../templates/Autounattend.pkrtpl.hcl)**
@@ -373,6 +371,9 @@ This pipeline enforces a multi-stage cleanup process that purges all traces of t
    * Stage 2 (Hyper-V Specialization): Windows processes Sysprep specialization on first boot, temporarily generating local setup cache files.
 
    * Stage 3.3 (Node-Wide Sanitization): Explicitly purges remaining setup XML files and sanitizes C:\Windows\Panther\ across all provisioned virtual machines.  (`06_SK_Automation-Host_CustomConfigs.ps1 > Part C`) as the last stage in the automation process.
+
+>[!NOTE]
+>Your administrative credentials are removed from all possible stages in this automation process, however they are not removed from the Packer golden VHDX disks.
 ---
 
 This concludes the Technical Reference Guide. You should now have a solid understanding of each architectural stage underpinning this automation project pipeline. 

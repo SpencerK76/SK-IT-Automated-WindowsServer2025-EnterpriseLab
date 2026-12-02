@@ -4,10 +4,7 @@
 
 ---
 
-This guide consolidates all prerequisite checks, system dependencies, hypervisor settings, and execution steps into a single walkthrough. Once the prerequisites are configured, you
-will have a fully automated Windows Server 2025 domain, enabling you to join clients/servers to your forest with a few lines of code.
-
-See the **[Technical Reference Manual](Technical-Reference.md)** for architecture explanations and additional configurations.
+This guide consolidates all prerequisite checks, system dependencies, hypervisor settings, and execution steps into a single walkthrough. 
 
 ---
 
