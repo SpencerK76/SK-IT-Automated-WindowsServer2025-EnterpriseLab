@@ -18,7 +18,7 @@
 admin_username = "Administrator"
 admin_password = "Your-admin-password-here"
 
-# Windows Server enforces strict complexity rules by default. Ensure your `vm_admin_password` 
+# Windows Server enforces strict complexity rules by default. Ensure the "admin_password" variable 
 # contains at least 12 characters, uppercase and lowercase letters, numbers, and symbols. 
 # A password failing complexity will silently halt unattended installation passes and cause a Stage 3.1
 # timeout waiting for AD DS.
