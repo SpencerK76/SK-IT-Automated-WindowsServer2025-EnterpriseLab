@@ -16,7 +16,7 @@
 #   5. Used to authenticate post-promotion as DOMAIN\Administrator
 # ==============================================================================
 admin_username = "Administrator"
-admin_password = "Simpsons_76!"
+admin_password = "Your-admin-password-here"
 
 # Windows Server enforces strict complexity rules by default. Ensure your `vm_admin_password` 
 # contains at least 12 characters, uppercase and lowercase letters, numbers, and symbols. 
