@@ -4,7 +4,7 @@
 
 ---
 
-This guide consolidates all prerequisite checks, system dependencies, hypervisor settings, and execution steps into a single walkthrough. 
+This guide consolidates all prerequisite checks, system dependencies, hypervisor settings, and execution steps into a single walkthrough. You will be directed to the pfSesne and configuration guides during the steps below.
 
 ---
 
@@ -204,7 +204,19 @@ If you want to customize VM hostnames, forest namespaces, or memory allocations 
 
 > [!TIP]
 > **Need Advanced Customisation?**  
-> For complete instructions on relocating VHDX storage paths to a secondary SSD, deploying multi-forest topologies, adding more nodes to an existing automation loop, increasing node counts,or adjusting sysprep settings, refer to the **[Infrastructure Customisation Guide](Customise-your-Infrastructure.md)**.
+> For complete instructions on relocating VHDX storage paths to a secondary SSD, deploying multi-forest topologies, adding more nodes to an existing automation please see the **[Infrastructure Customisation Guide](Customise-your-Infrastructure.md)** guide.
+
+You can customise the following:
+
+🖥️ Customise the Packer VHDX Master Image Size
+🐈‍⬛ Customising ISO Names, VHDX Paths, Output Folders and Admin Credentials
+📦 Customise VM Node Counts & Hardware Sizing
+🪟 Customise VM & Domain Networking Settings
+🌲 Create Additional Forests & Domains
+💾 Storage Planning & VM Disk Placement
+
+Please return to STEP 6 after you have completed your customisation.
+
 
 ---
 <br>
@@ -249,6 +261,7 @@ First, initialize and validate your Packer templates to ensure plugins and varia
 # Validate templates and variable syntax
 ./packer validate .
 ```
+#### ✔️ 5. START THE AUTOMATION!
 Once validation reports success, launch the master deployment script from the repository root: 
 ```text
 .\Deploy_Automation_Project.ps1
@@ -501,7 +514,18 @@ If you want to customize VM hostnames, forest namespaces, or memory allocations 
 
 > [!TIP]
 > **Need Advanced Customisation?**  
-> For complete instructions on relocating VHDX storage paths to a secondary SSD, deploying multi-forest topologies, adding more nodes to an existing automation loop, increasing node counts, or adjusting sysprep settings, refer to the **[Infrastructure Customisation Guide](Customise-your-Infrastructure.md)**.
+> For complete instructions on relocating VHDX storage paths to a secondary SSD, deploying multi-forest topologies, adding more nodes to an existing automation please see the **[Infrastructure Customisation Guide](Customise-your-Infrastructure.md)** guide.
+
+You can customise the following:
+
+🖥️ Customise the Packer VHDX Master Image Size
+🐈‍⬛ Customising ISO Names, VHDX Paths, Output Folders and Admin Credentials
+📦 Customise VM Node Counts & Hardware Sizing
+🪟 Customise VM & Domain Networking Settings
+🌲 Create Additional Forests & Domains
+💾 Storage Planning & VM Disk Placement
+
+Please return to STEP 7 after you have completed your customisation.
 
 ---
 <br>
