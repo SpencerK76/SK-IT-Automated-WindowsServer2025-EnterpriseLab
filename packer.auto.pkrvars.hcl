@@ -23,7 +23,7 @@ admin_password = "Your-admin-password-here"
 # A password failing complexity will silently halt unattended installation passes and cause a Stage 3.1
 # timeout waiting for AD DS.
 
-# You can press CTRL + C at anytime during stage 1, and it will stop the creations of the VHDX, roll everything back and delete the output folders.
+# You can press CTRL + C, at anytime during stage 1, and it will stop the creation of the golden VHDX, roll everything back and delete the output folders.
 
 
 # ==============================================================================

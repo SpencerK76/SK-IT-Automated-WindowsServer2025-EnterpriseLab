@@ -1,6 +1,6 @@
 > [!NOTE]
-> **Work in Progress:** Please report any bugs (broken links) or issues via a support ticket at: [SK-IT Support Portal](https://sk-it-helpdesk.atlassian.net/servicedesk/customer/portals).
-
+> Please report any bugs (broken links) or issues via a support ticket at: [SK-IT Support Portal](https://sk-it-helpdesk.atlassian.net/servicedesk/customer/portals).
+> To leave feedback, please give me an email at [spencer@sk-it.co.uk](mailto:spencer@sk-it.co.uk).
 ---
 
 # SK-IT Windows Server 2025 Automation Project 
@@ -215,7 +215,7 @@ How about some background ambience while working through this automation project
 > [!Note]
 > **Environment & Testing:** This automation pipeline was developed and verified in my personal Hyper-V lab environment. While it works reliably in this specific configuration, results may vary depending on local host hardware and virtualization setups.
 
-If you do clone and run this project, please do send me some feedback on what worked, or what you think could be done better at [spencer@sk-it.co.uk](mailto:spencer@sk-it.co.uk).
+If you do clone and run this project, please do send me some feedback on what worked, or what you think could be implemented better at [spencer@sk-it.co.uk](mailto:spencer@sk-it.co.uk).
 
 If you do plan to run this automation project, please now have a quick read through the **[Technical Reference Guide](docs/Technical-Reference.md)**, thank you. 
 
