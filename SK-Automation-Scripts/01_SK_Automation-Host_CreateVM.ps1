@@ -122,15 +122,15 @@ foreach ($sw in $RequiredSwitches) {
 # ==============================================================================
 $VMList = @(
     # Infrastructure Tier: Active Directory Domain Controllers - used for replication / HA etc..
-    @{Name = "SRV-DC1"; OS = "Win2025"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 6GB; VCPU = 4; Role = "RootDC"; Forest = "internal.sk-it.com" },
-    @{Name = "SRV-DC2"; OS = "Win2025"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 6GB; VCPU = 4; Role = "ReplicaDC"; Forest = "internal.sk-it.com" },
+   # @{Name = "SRV-DC1"; OS = "Win2025"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 6GB; VCPU = 4; Role = "RootDC"; Forest = "internal.sk-it.com" },
+   # @{Name = "SRV-DC2"; OS = "Win2025"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 6GB; VCPU = 4; Role = "ReplicaDC"; Forest = "internal.sk-it.com" },
 
     #Member Servers: MS Exchange, Azure Backup, Web-server Fail-over clustering etc.. 
-    @{Name = "SRV-EX01"; OS = "Win2025"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 6GB; VCPU = 4; Role = "MS"; Forest = "internal.sk-it.com" },
-    @{Name = "SRV-MS01"; OS = "Win2025"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 6GB; VCPU = 4; Role = "MS"; Forest = "internal.sk-it.com" }
+   # @{Name = "SRV-EX01"; OS = "Win2025"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 6GB; VCPU = 4; Role = "MS"; Forest = "internal.sk-it.com" },
+  #  @{Name = "SRV-MS01"; OS = "Win2025"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 6GB; VCPU = 4; Role = "MS"; Forest = "internal.sk-it.com" }
    
     # Client Workstations: Windows 11 Enterprise for WAC, Permissions testing, FSLogix profiles, Azure SSO etc..
-    @{Name = "CLI-WIN11-01"; OS = "Win11"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 4GB; VCPU = 2; Role = "Client"; Forest = "internal.sk-it.com" }
+    @{Name = "CLI-WIN11-MDM"; OS = "Win11"; Switch = "lab-switch-lan"; MemStart = 4GB; MemMin = 2GB; MemMax = 4GB; VCPU = 2; Role = "Client"; Forest = "internal.sk-it.com" }
 )
 <#
 Name: The Hyper-V VM name (must be unique on the host)

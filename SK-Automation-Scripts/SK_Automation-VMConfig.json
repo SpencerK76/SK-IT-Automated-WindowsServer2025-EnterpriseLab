@@ -59,14 +59,14 @@
             "NetBIOSName": "INTERNAL"
         },
         {
-            "HyperVName": "CLI-WIN11-01",
-            "OSHostName": "CLI-WIN11-01",
+            "HyperVName": "CLI-WIN11-MDM",
+            "OSHostName": "CLI-WIN11-MDM",
             "Role": "Client",
             "Forest": "internal.sk-it.com",
             "DomainName": "internal.sk-it.com",
             "Site": "Kent-DataCenter",
             "Subnet": "10.0.0.0/24",
-            "IP": "10.0.0.6",
+            "IP": "10.0.0.7",
             "Prefix": 24,
             "Gateway": "10.0.0.254",
             "DNS": ["10.0.0.1","8.8.8.8"]

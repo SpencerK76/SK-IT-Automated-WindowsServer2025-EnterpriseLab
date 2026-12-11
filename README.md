@@ -11,7 +11,7 @@
 Welcome to the my Windows Server 2025 automation project.  I hope you find this project helpful.
 
 ## Description, Goal and the Future
-- **Project Description:** This project provisions, automates, and creates a fully isolated Windows Server 2025 domain environment, including clients, member servers and Domain Controllers. It provisions and builds preconfigured server roles: a single RootDC, Replica DC. Member Servers and Windows 11 clients. It installs roles and services, such AD DS, DNS, and DHCP, along with users and organisational units. The build pipeline uses HashiCorp Packer (for golden VHDX creation), Visual Studio Code, Hyper-V, pfSense (for network isolation), and PowerShell Direct (for script execution). This automation project provides a repeatable sandbox for lab testing, certification preparation, and practical hands-on administration.
+- **Project Description:** This project provisions, automates, and creates a fully isolated Windows Server 2025 domain environment, including clients, Member Servers and Domain Controllers. It provisions and builds preconfigured server roles: a single RootDC, Replica DC. Member Servers and Windows 11 clients. It installs roles and services, such as AD DS, DNS, and DHCP, along with users and organisational units. The build pipeline uses HashiCorp Packer (for golden VHDX creation), Visual Studio Code, Hyper-V, pfSense (for network isolation), and PowerShell Direct (for script execution). This automation project provides a repeatable sandbox for lab testing, certification preparation, and practical hands-on administration.
 
 - **The Goal:** Build a script-based, repeatable, isolated, end-to-end automation pipeline that deploys a Windows Server environment with minimal manual intervention (e.g., executing one line of code). The configuration allows users to create multiple forests and domains, customize VM nodes, assign roles (Root DC, Replica DC, Member Server, and Client), and specify Hyper-V VM hardware specifications (vCPUs, dynamic memory, and disk provisioning).
 
@@ -20,9 +20,9 @@ Welcome to the my Windows Server 2025 automation project.  I hope you find this 
 ## How This Project Was Accomplished
 I built this project using HashiCorp Packer, which was used create two golden VHDX images: A Windows Server 2025 Datacenter and Windows 11 Enterprise. Both images are fully sysprepped (via pre-configured UK-based unattended.xml files) and include bootstrap scripts that establish the initial communication channels, which pass control to PowerShell Direct after the Packer VHDX stage completes.
 
-PowerShell Direct then executes a sequence of six automation scripts that continually read from a JSON configuration file to provision and customize the Hyper-V VMs. These scripts build the AD DS forest and domain, promote the domain controllers, join member servers and clients, setup network configurations and structure the OU's and test users.
+PowerShell Direct then executes a sequence of six automation scripts that continually read from a JSON configuration file to provision and customize the Hyper-V VMs. These scripts build the AD DS forest and domain, promote the domain controllers, join member servers and clients, configure network settings and creates OU's and test users.
 
-All stages are coordinated by the One Ring Orchestrator script, which acts as a centralized pipeline controller and single source of authentication, execution, and error handling. Once execution finishes, you have a fully functional Active Directory domain environment running across your Hyper-V host, completely configured and ready for administrative testing, group policy design, and security labs.
+All stages are coordinated by the One Ring Orchestrator script, which acts as a centralized pipeline controller and single source of authentication, execution, and error handling. Once execution finishes, you have a fully functional Active Directory domain environment running across your Hyper-V host, completely configured and ready for administrative testing, Group Policy design, and security labs.
 
 ---
 > [!NOTE]
