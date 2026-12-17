@@ -299,12 +299,29 @@ variable "win11_output_directory" {
   default     = "./output-win11-master-vhd"
 }
 ```
-If bringing custom images, they must meet these requirements to work with downstream automation:
+If you plan to use your own custom VHDX images, they must meet these requirements to work with PS Direct automation:
 
    * Generation 2 (UEFI): Must use GPT partition layouts compatible with Hyper-V Gen 2 VMs.
    * Generalised via Sysprep: Sealed using /generalize /oobe /shutdown to ensure clean identity regeneration upon boot.
    * Matching Local Administrator: The local Administrator account must match the credentials declared in packer.auto.pkrvars.hcl.
-   * WinRM & PowerShell Direct Enabled: Remote management services must be running so the host scripts can connect.
+   * WinRM & PowerShell Direct Enabled: Remote management services must be running (added in the First Command Sysprep section, see below) so the host scripts can connect, and script execution needs to be enforced.
+
+```
+ <FirstLogonCommands>
+                <SynchronousCommand wcm:action="add">
+                    <Order>1</Order>
+                    <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Set-ExecutionPolicy Bypass -Scope LocalMachine -Force"</CommandLine>
+                    <Description>Enable Local Script Execution Policy</Description>
+                    <RequiresUserInput>false</RequiresUserInput>
+                </SynchronousCommand>
+                <SynchronousCommand wcm:action="add">
+                    <Order>2</Order>
+                    <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Get-NetAdapter | Where-Object Status -eq 'Up' | Set-NetConnectionProfile -NetworkCategory Private -ErrorAction SilentlyContinue"</CommandLine>
+                    <Description>Set Network Category to Private</Description>
+                    <RequiresUserInput>false</RequiresUserInput>
+                </SynchronousCommand>
+            </FirstLogonCommands>
+```
 
 > [!TIP]
 > Instead of manually importing external VHDX files, it is usually much easier to customize the existing Packer pipeline. You can add extra applications directly to the `provisioner` blocks in the Packer templates, or edit the setup scripts in `scripts/` (just ensure you preserve the initial bootstrap commands so PowerShell Direct and WinRM stay functional).

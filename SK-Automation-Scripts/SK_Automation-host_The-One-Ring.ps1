@@ -50,7 +50,7 @@ param(
     #
     #
     # ------------------------------------------------------------------------------
-    [switch]$SkipPackerBuild = $false  # Set to $true to skip Stage 1 (Packer build) and use existing golden images or to carry over existing configurations.
+    [switch]$SkipPackerBuild = $false  # Set to $true to skip Stage 1 (Packer build) and use existing golden images, or to run just the 1-6 automated steps.
 )
 
 # Stop execution immediately if any command encounters an unhandled terminating error.
