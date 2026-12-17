@@ -677,7 +677,7 @@ Once validation reports success, launch the master deployment script from the re
 .\Deploy_Automation_Project.ps1
 ```
 > [!NOTE]
->Packer will execute with `$env:PACKER_LOG = 1` enabled for verbose logging show detailed outputs,for debugging should you need it. Hopefully not!
+>Packer will execute, with `$env:PACKER_LOG = 1` enabled, for verbose logging showing detailed outputs.  
 
 ---
 
